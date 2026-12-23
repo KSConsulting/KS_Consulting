@@ -27,29 +27,48 @@
   // Lead form → abre o WhatsApp com os dados preenchidos (sem backend).
   const form = document.getElementById('lead-form');
   if (form) {
-    const msg = document.createElement('p');
-    msg.className = 'ks-form__msg';
+    const msg = form.querySelector('.ks-form__msg');
+    const valor = (campo) => campo.value.trim();
+    // Devolve a mensagem de erro do campo, ou '' quando está certo.
+    const erros = {
+      nome: (v) => (v ? '' : 'Informe o seu nome.'),
+      empresa: (v) => (v ? '' : 'Informe o nome da empresa.'),
+      whatsapp: (v) => (/^\d{10,15}$/.test(v.replace(/[\s().+-]/g, '')) ? '' : 'Informe o número com DDD, como (11) 91234-5678.'),
+    };
+    const marcar = (campo, erro) => {
+      campo.removeAttribute('aria-invalid');
+      if (erro) campo.setAttribute('aria-invalid', 'true');
+      document.getElementById(campo.id + '-erro').textContent = erro;
+    };
+    Object.keys(erros).forEach((k) => {
+      const campo = form.elements[k];
+      campo.addEventListener('input', () => {
+        if (campo.hasAttribute('aria-invalid')) marcar(campo, erros[k](valor(campo)));
+      });
+    });
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const d = new FormData(form);
-      const required = ['nome', 'empresa', 'whatsapp'];
-      const missing = required.filter((k) => !String(d.get(k) || '').trim());
-      if (missing.length) {
-        msg.textContent = 'Preencha nome, empresa e WhatsApp.';
-        msg.style.color = '#FB923C';
-        form.appendChild(msg);
-        return;
-      }
-      const text =
-        `Diagnostico KS\n` +
-        `Nome: ${d.get('nome')}\n` +
-        `Empresa: ${d.get('empresa')}\n` +
-        `WhatsApp: ${d.get('whatsapp')}\n` +
-        `Gargalo: ${d.get('gargalo') || '-'}`;
-      msg.textContent = 'Abrindo o WhatsApp com seus dados…';
-      msg.style.color = '#34D399';
-      form.appendChild(msg);
-      window.open(waUrl(text), '_blank', 'noopener');
+      msg.textContent = '';
+      let primeiro = null;
+      Object.keys(erros).forEach((k) => {
+        const campo = form.elements[k];
+        const erro = erros[k](valor(campo));
+        marcar(campo, erro);
+        if (erro && !primeiro) primeiro = campo;
+      });
+      if (primeiro) { primeiro.focus(); return; }
+      const f = form.elements;
+      const url = waUrl(
+        `Diagnóstico KS\n` +
+        `Nome: ${valor(f.nome)}\n` +
+        `Empresa: ${valor(f.empresa)}\n` +
+        `WhatsApp: ${valor(f.whatsapp)}\n` +
+        `Gargalo: ${valor(f.gargalo) || '-'}`);
+      // Com noopener o navegador não informa se bloqueou a janela: o link fica sempre à mão.
+      const link = document.createElement('a');
+      link.href = url; link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'Abrir o WhatsApp';
+      msg.append('Falta um passo: toque em enviar na conversa do WhatsApp. Se ela não abriu, use este link: ', link);
+      window.open(url, '_blank', 'noopener');
     });
   }
 

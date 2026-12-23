@@ -518,16 +518,17 @@ Seu navegador não reproduz este vídeo.
 <div class="card form-panel">
 <div>
 <h3 class="h3" style="font-size:22px;margin-bottom:6px">Prefere que a gente te chame?</h3>
-<p class="body">Preencha e um especialista sênior entra em contato.</p>
+<p class="body">Preencha, envie a mensagem pelo WhatsApp e um especialista sênior entra em contato.</p>
 </div>
 <form id="lead-form" class="ks-form" novalidate>
 <div class="ks-form__row">
-<label class="ks-field" for="f1"><span class="ks-field__label">Nome</span><span class="ks-field__box"><input class="ks-field__input" id="f1" name="nome" type="text" placeholder="Como podemos te chamar" required></span></label>
-<label class="ks-field" for="f2"><span class="ks-field__label">Empresa</span><span class="ks-field__box"><input class="ks-field__input" id="f2" name="empresa" type="text" placeholder="Nome da empresa" required></span></label>
+<div><label class="ks-field" for="f1"><span class="ks-field__label">Nome</span><span class="ks-field__box"><input class="ks-field__input" id="f1" name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar" aria-describedby="f1-erro" required></span></label><p class="ks-field__err" id="f1-erro"></p></div>
+<div><label class="ks-field" for="f2"><span class="ks-field__label">Empresa</span><span class="ks-field__box"><input class="ks-field__input" id="f2" name="empresa" type="text" autocomplete="organization" placeholder="Nome da empresa" aria-describedby="f2-erro" required></span></label><p class="ks-field__err" id="f2-erro"></p></div>
 </div>
-<label class="ks-field" for="f3"><span class="ks-field__label">WhatsApp</span><span class="ks-field__box"><input class="ks-field__input" id="f3" name="whatsapp" type="text" placeholder="(00) 00000-0000" required></span></label>
-<label class="ks-field" for="f4"><span class="ks-field__label">Qual o maior gargalo hoje?</span><span class="ks-field__box"><input class="ks-field__input" id="f4" name="gargalo" type="text" placeholder="Atendimento, vendas paradas, falta de controle…" required></span></label>
-<button class="ks-btn ks-btn--form ks-btn--full" type="submit">Agendar um bate-papo<i data-lucide="arrow-right"></i></button>
+<div><label class="ks-field" for="f3"><span class="ks-field__label">WhatsApp</span><span class="ks-field__box"><input class="ks-field__input" id="f3" name="whatsapp" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" aria-describedby="f3-erro" required></span></label><p class="ks-field__err" id="f3-erro"></p></div>
+<label class="ks-field" for="f4"><span class="ks-field__label">Qual o maior gargalo hoje? (opcional)</span><span class="ks-field__box"><input class="ks-field__input" id="f4" name="gargalo" type="text" placeholder="Atendimento, vendas paradas, falta de controle…"></span></label>
+<button class="ks-btn ks-btn--form ks-btn--full" type="submit">Enviar pelo WhatsApp<i data-lucide="arrow-right"></i></button>
+<p class="ks-form__msg" role="status"></p>
 <p class="ks-form__legal">Seus dados ficam com a KS. Nada de lista de disparo.</p></form>
 </div>
 </div>
