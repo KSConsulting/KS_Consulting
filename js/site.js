@@ -5,8 +5,8 @@
     whatsapp: '5511939388572',                  // DDI+DDD+numero, so digitos
     // Pagina de agendamentos do Google Calendar (o visitante reserva o horario).
     calendly: 'https://calendar.app.google/vKKCXnH49fx6Uycy7',
-    mensagem: 'Ola! Vim pelo site da KS Consulting e quero agendar o diagnostico cirurgico.',
-    mensagemAgenda: 'Ola! Quero marcar um horario para o diagnostico cirurgico da KS Consulting.',
+    mensagem: 'Olá! Vim pelo site da KS Consulting e quero agendar o diagnóstico cirúrgico.',
+    mensagemAgenda: 'Olá! Quero marcar um horário para o diagnóstico cirúrgico da KS Consulting.',
   };
   // ───────────────────────────────────────────────────────────────────────────
 
@@ -207,6 +207,24 @@
         }, LOGO_RESTART_MS);
       })
       .catch(() => {});
+  }
+
+  // Menu no celular: abre no botão; fecha ao escolher um link, tocar fora ou com Esc.
+  const menuBtn = document.querySelector('.hdr__menu');
+  const menu = document.getElementById('menu');
+  if (menuBtn && menu) {
+    const abrir = (sim) => {
+      menuBtn.setAttribute('aria-expanded', String(sim));
+      menu.classList.toggle('is-open', sim);
+    };
+    const aberto = () => menu.classList.contains('is-open');
+    menuBtn.addEventListener('click', () => abrir(!aberto()));
+    document.addEventListener('click', (e) => {
+      if (aberto() && !menuBtn.contains(e.target) && (e.target.closest('#menu a') || !menu.contains(e.target))) abrir(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && aberto()) { abrir(false); menuBtn.focus(); }
+    });
   }
 
   // Header flutuante: reforça o vidro depois que a página rola.
